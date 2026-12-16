@@ -1,6 +1,6 @@
 {
   "name": "regex-cookbook",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "84 tested regular expressions for web developers, with a live regex tester: email, URL, Pakistani CNIC, mobile and IBAN, dates, slugs, passwords, HTML tasks and log parsing. JavaScript and PHP preg versions.",
   "type": "module",
   "private": true,
