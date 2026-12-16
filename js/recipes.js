@@ -1029,7 +1029,7 @@ export const recipes = [
     summary: 'Pull the source IP from "Failed password" lines in `/var/log/auth.log` to spot brute force attacks.',
     pattern: r`Failed password for (?:invalid user )?(\S+) from (\d{1,3}(?:\.\d{1,3}){3}) port \d+`,
     flags: '',
-    match: ['Dec 16 10:15:32 web1 sshd[2345]: Failed password for root from 198.51.100.24 port 40123 ssh2'],
+    match: ['Dec 16 10:15:32 web1 sshd[2345]: Failed password for root from 198.51.100.24 port 40123 ssh2', 'sshd[77]: Failed password for invalid user admin from 198.51.100.23 port 40122 ssh2'],
     noMatch: ['Dec 16 10:15:32 web1 sshd[2345]: Accepted password for deploy from 203.0.113.10 port 52144 ssh2'],
     extract: {
       group: 2,
@@ -1046,10 +1046,10 @@ export const recipes = [
     title: '5xx responses in an access log',
     category: 'logs',
     summary: 'Find server errors in combined format lines by looking at the status right after the request.',
-    pattern: r`" (5\d{2}) (?:\d+|-) `,
+    pattern: r`" (5\d{2}) (?=\d+ |- )`,
     flags: '',
     match: ['203.0.113.10 - - [16/Dec/2026:10:15:32 +0500] "GET / HTTP/1.1" 502 157 "-" "curl/8.5.0"'],
-    noMatch: ['203.0.113.10 - - [16/Dec/2026:10:15:32 +0500] "GET / HTTP/1.1" 200 500 "-" "curl/8.5.0"'],
+    noMatch: ['203.0.113.10 - - [16/Dec/2026:10:15:32 +0500] "GET / HTTP/1.1" 200 500 "-" "curl/8.5.0"', '"GET /500 HTTP/1.1" 404 12 "-" "-"'],
     extract: {
       group: 1,
       cases: [{ input: '"GET / HTTP/1.1" 502 157 "-"\n"GET /a HTTP/1.1" 200 500 "-"\n"POST /b HTTP/1.1" 504 0 "-"', output: ['502', '504'] }],
