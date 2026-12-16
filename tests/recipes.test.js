@@ -79,3 +79,13 @@ test('recipes cover the promised topics', () => {
     assert.ok(ids.has(id), id);
   }
 });
+
+test('the NTN recipe only claims what the pattern checks', () => {
+  const ntn = recipes.find((r) => r.id === 'pk-ntn');
+  const text = [ntn.summary, ...ntn.notes].join(' ');
+  // The pattern checks the shape only, and FBR's CNIC-as-tax-number rule for
+  // individuals has no registration-year cut-off.
+  assert.doesNotMatch(ntn.summary, /check digit/i);
+  assert.doesNotMatch(text, /after (19|20)\d\d/);
+  assert.match(text, /CNIC/);
+});

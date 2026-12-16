@@ -383,7 +383,7 @@ $ok = preg_match('/^PK\d{2} ?[A-Z]{4} ?(?:\d{4} ?){3}\d{4}$/D', $input) === 1;
 
 ### Pakistani NTN
 
-FBR National Tax Number: 7 digits and a check digit, with or without a dash (1234567-8).
+FBR National Tax Number in the 7 + 1 digit format, with or without a dash (1234567-8). Only the format is checked.
 
 | | |
 | --- | --- |
@@ -400,7 +400,8 @@ const ok = /^\d{7}-?\d$/.test(input);
 $ok = preg_match('/^\d{7}-?\d$/D', $input) === 1;
 ```
 
-- Individuals registered after 2019 use their 13 digit CNIC as NTN, so accept a CNIC too where that applies.
+- FBR uses the 13 digit CNIC as the tax number for individuals, so where an individual can be the taxpayer, accept a CNIC as well (see the CNIC recipes).
+- The pattern does not verify the last digit: a well-formed number can still be unregistered. Check registration with FBR when it matters.
 
 ### Pakistani postal code
 

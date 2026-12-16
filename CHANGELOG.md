@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.1 - 2026-12-16
+
+### Fixed
+
+- Pakistani NTN recipe: the note said individuals "registered after 2019" use their CNIC as NTN. There is no such cut-off: FBR uses the 13 digit CNIC as the tax number for individuals. The summary also called the last digit a check digit, which the pattern does not verify; it now says only the format is checked. A test keeps these claims out.
+
 ## 1.0.0 - 2026-12-16
 
 First release.
