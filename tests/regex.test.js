@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   escapeDelimiter, usesDollarAnchor, jsLiteral, toPhpPattern, buildRegex, findMatches, markMatches,
-  escapeHtml, jsSnippet, phpSnippet, recipeKind, filterRecipes, extractAll, replaceAll, checkRecipe,
+  escapeHtml, jsSnippet, phpSnippet, phpString, recipeKind, filterRecipes, extractAll, replaceAll, checkRecipe,
 } from '../js/regex.js';
 
 test('escapeDelimiter escapes bare slashes only', () => {
@@ -81,13 +81,20 @@ test('checkRecipe reports failing cases', () => {
 
 test('snippets', () => {
   assert.equal(jsSnippet(tester), 'const ok = /^\\d+$/.test(input);');
-  assert.equal(phpSnippet(tester), "$ok = preg_match('/^\\\\d+$/D', $input) === 1;");
+  assert.equal(phpSnippet(tester), "$ok = preg_match('/^\\d+$/D', $input) === 1;");
   assert.equal(jsSnippet(extractor), 'const found = [...input.matchAll(/#(\\w+)/g)].map((m) => m[1]);');
   assert.equal(phpSnippet(named), "preg_match_all('/(?<k>[A-Z]+)=/m', $input, $m);\n$found = $m['k'];");
   assert.equal(jsSnippet(named), 'const found = [...input.matchAll(/(?<k>[A-Z]+)=/mg)].map((m) => m.groups.k);');
   assert.equal(jsSnippet(replacer), "const output = input.replace(/\\s+/g, ' ');");
-  assert.equal(phpSnippet(replacer), "$output = preg_replace('/\\\\s+/', ' ', $input);");
-  assert.equal(phpSnippet({ ...replacer, flags: '' }), "$output = preg_replace('/\\\\s+/', ' ', $input, 1);");
+  assert.equal(phpSnippet(replacer), "$output = preg_replace('/\\s+/', ' ', $input);");
+  assert.equal(phpSnippet({ ...replacer, flags: '' }), "$output = preg_replace('/\\s+/', ' ', $input, 1);");
+});
+
+test('phpString only doubles backslashes where PHP needs it', () => {
+  assert.equal(phpString('/^\\d+$/'), "'/^\\d+$/'");
+  assert.equal(phpString('a\\\\b'), "'a\\\\\\b'");
+  assert.equal(phpString("it's"), "'it\\'s'");
+  assert.equal(phpString('end\\'), "'end\\\\'");
 });
 
 test('filterRecipes searches title, summary, tags and category', () => {

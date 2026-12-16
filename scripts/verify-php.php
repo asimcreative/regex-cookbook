@@ -29,6 +29,11 @@ foreach ($recipes as $r) {
     $id = $r['id'];
     $pattern = $r['php'];
 
+    // The quoted pattern in the copy-ready PHP snippet must decode to the same string.
+    if (isset($r['literal']) && eval('return ' . $r['literal'] . ';') !== $pattern) {
+        $fail($id, 'PHP string literal does not round-trip: ' . $r['literal']);
+    }
+
     if (@preg_match($pattern, '') === false) {
         $fail($id, 'pattern does not compile: ' . preg_last_error_msg());
         continue;

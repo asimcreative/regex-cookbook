@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { recipes } from '../js/recipes.js';
-import { toPhpPattern } from '../js/regex.js';
+import { toPhpPattern, phpString } from '../js/regex.js';
 
 const php = spawnSync('php', ['-r', 'echo PHP_VERSION;'], { encoding: 'utf8' });
 const hasPhp = php.status === 0;
@@ -19,6 +19,7 @@ test('every recipe behaves the same with PHP preg_*', { skip: !hasPhp && 'php is
   const cases = recipes.map((r) => ({
     id: r.id,
     php: toPhpPattern(r.pattern, r.flags),
+    literal: phpString(toPhpPattern(r.pattern, r.flags)),
     match: r.match,
     noMatch: r.noMatch,
     extract: r.extract ? { group: r.extract.group ?? 0, cases: r.extract.cases } : undefined,

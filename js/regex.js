@@ -120,7 +120,21 @@ export function recipeKind(recipe) {
   return 'test';
 }
 
-const phpString = (s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+// A PHP single-quoted string literal. Only a backslash before another
+// backslash, a quote or the closing quote needs doubling, so patterns stay
+// readable: '/^\d+$/D' rather than '/^\\d+$/D'.
+export function phpString(s) {
+  let out = '';
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    const next = s[i + 1];
+    if (ch === '\\' && (next === '\\' || next === "'" || next === undefined)) out += '\\\\';
+    else if (ch === "'") out += "\\'";
+    else out += ch;
+  }
+  return `'${out}'`;
+}
+
 const jsString = (s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 
 export function jsSnippet(recipe) {
