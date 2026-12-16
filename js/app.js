@@ -165,7 +165,10 @@ function loadRecipe(recipe) {
 
 /* Recipe list ----------------------------------------------------------- */
 
-const visible = (s) => escapeHtml(s).replace(/\n/g, '<span class="muted">↵</span>').replace(/\t/g, '<span class="muted">⇥</span>') || '<span class="muted">(empty)</span>';
+const visible = (s) => escapeHtml(s)
+  .replace(/\n/g, '<span class="muted">↵</span>')
+  .replace(/\t/g, '<span class="muted">⇥</span>')
+  .replace(/[\x00-\x1F\x7F]/g, (ch) => `<span class="muted">\\x${ch.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0')}</span>`) || '<span class="muted">(empty)</span>';
 
 function renderCases(recipe) {
   const yes = recipe.match.map((s) => `<li class="yes" title="matches">${visible(s)}</li>`).join('');
