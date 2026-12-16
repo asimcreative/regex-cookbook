@@ -120,7 +120,7 @@ function renderMatch(m) {
   const names = m.named ? Object.keys(m.named) : [];
   const groups = m.groups
     .map((g, i) => {
-      const label = names[i] ?? `${i + 1}`;
+      const label = names[i] ?? '$' + (i + 1);
       const value = g === undefined ? '<span class="muted">(not matched)</span>' : escapeHtml(g);
       return `<dt>${escapeHtml(label)}</dt><dd>${value}</dd>`;
     })
@@ -161,6 +161,23 @@ function loadRecipe(recipe) {
   runTester();
   document.getElementById('tester').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   el.pattern.focus({ preventScroll: true });
+}
+
+// A link that reopens the tester with the same pattern, flags, mode and text.
+function shareUrl() {
+  const params = new URLSearchParams({ p: el.pattern.value, f: cleanFlags(el.flags.value), m: mode(), t: el.subject.value });
+  if (mode() === 'replace') params.set('r', el.replacement.value);
+  return `${location.origin}${location.pathname}?${params}#tester`;
+}
+
+function loadFromUrl(params) {
+  el.pattern.value = params.get('p');
+  el.flags.value = params.get('f') ?? '';
+  el.subject.value = params.get('t') ?? '';
+  el.replacement.value = params.get('r') ?? '';
+  const m = params.get('m');
+  setMode(['lines', 'find', 'replace'].includes(m) ? m : 'lines');
+  el.source.textContent = 'Loaded from a shared link.';
 }
 
 /* Recipe list ----------------------------------------------------------- */
@@ -292,6 +309,10 @@ function setup() {
     setMode(mode());
     runTester();
   }));
+  $('#share-tester').addEventListener('click', (event) => {
+    event.currentTarget.dataset.copy = shareUrl();
+    copy(event.currentTarget);
+  });
   $('#copy-php-pattern').addEventListener('click', (event) => {
     event.currentTarget.dataset.copy = el.phpPattern.textContent;
     copy(event.currentTarget);
@@ -316,9 +337,10 @@ function setup() {
   });
 
   renderList();
+  const params = new URLSearchParams(location.search);
+  if (params.has('p')) loadFromUrl(params);
   runTester();
 
-  const params = new URLSearchParams(location.search);
   const fromUrl = byId.get(params.get('try') ?? '');
   if (fromUrl) loadRecipe(fromUrl);
   else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

@@ -16,7 +16,8 @@ First release.
   `\x{...}` escapes, flags, and `D` for `$` anchors), with copy-ready snippets
   for both languages.
 - Live regex tester with line-by-line testing, find all with numbered and named
-  groups, and replace. It runs in a Web Worker with a one second limit.
+  groups, and replace. It runs in a Web Worker with a one second limit, and
+  "Copy link to this test" shares the pattern, flags and text in the URL.
 - Search, category filters, "Try it" links (`?try=pk-cnic`), dark and light
   themes, and a responsive layout down to 360px.
 - `RECIPES.md`, a Markdown version of every recipe built from `js/recipes.js`.
