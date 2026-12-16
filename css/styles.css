@@ -510,25 +510,32 @@ textarea:focus {
   color: var(--bad);
 }
 
-.match-table {
-  width: 100%;
-  margin-top: 12px;
-  border-collapse: collapse;
+.match-list {
+  margin: 12px 0 0;
+  padding: 10px 0 0 22px;
+  border-top: 1px solid var(--border);
   font-size: 0.82rem;
 }
 
-.match-table th,
-.match-table td {
-  padding: 4px 6px;
-  border-top: 1px solid var(--border);
-  text-align: left;
-  vertical-align: top;
-  overflow-wrap: anywhere;
+.match-list li + li {
+  margin-top: 8px;
 }
 
-.match-table th {
-  color: var(--muted);
-  font-weight: 600;
+.match-list dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 10px;
+  margin: 4px 0 0;
+}
+
+.match-list dt {
+  color: var(--accent-text);
+}
+
+.match-list dd {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .php-line {
@@ -906,10 +913,14 @@ details pre {
     scrollbar-width: thin;
   }
 
+  .recipes-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .search-box {
     min-width: 0;
     max-width: none;
-    width: 100%;
   }
 }
 
