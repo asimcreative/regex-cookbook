@@ -13,7 +13,9 @@
   <meta property="og:title" content="Regex Cookbook: tested regular expressions with a live tester">
   <meta property="og:description" content="Copy-ready regex for email, URLs, CNIC, Pakistani mobile numbers, IBAN, dates, slugs, HTML tasks and nginx or Laravel logs. Every recipe tested in JavaScript and PHP.">
   <meta property="og:url" content="https://asimcreative.github.io/regex-cookbook/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://asimcreative.github.io/regex-cookbook/docs/screenshot.png">
+  <meta property="og:image:alt" content="Regex Cookbook with the live regex tester and recipe cards">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Regex Cookbook">
   <meta name="twitter:description" content="84 tested regex recipes for JavaScript and PHP, with a live tester in the page.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -25,9 +27,66 @@
     "description": "Tested regular expressions for JavaScript and PHP with a live regex tester.",
     "url": "https://asimcreative.github.io/regex-cookbook/",
     "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any",
+    "operatingSystem": "Any (web browser)",
+    "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "author": { "@type": "Person", "name": "Muhammad Asim Saleem", "url": "https://www.asimsaleem.dev" }
+    "image": "https://asimcreative.github.io/regex-cookbook/docs/screenshot.png",
+    "codeRepository": "https://github.com/asimcreative/regex-cookbook",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammad Asim Saleem",
+      "url": "https://www.asimsaleem.dev",
+      "sameAs": ["https://github.com/asimcreative", "https://www.linkedin.com/in/asimcreative"]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is there one perfect email regex?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The email recipe here accepts the addresses real users type and rejects common typos. Confirm ownership by sending an email; in PHP or Laravel you can also use filter_var or the email rule."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use these patterns in Laravel validation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Copy the PHP pattern into a regex: rule, for example 'cnic' => ['required', 'regex:/^\\d{5}-\\d{7}-\\d$/D']. Use the array form when the pattern contains a |."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will the CNIC or IBAN regex tell me the number is real?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No, only that it is well formed. IBANs also have a mod-97 check digit, and CNICs can only be verified with NADRA."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are the recipes tested in both JavaScript and PHP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every recipe carries strings it must match and strings it must reject. The test suite runs them with JavaScript's RegExp and, when PHP is installed, through preg_match, preg_match_all and preg_replace."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it free, and is my test text private?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The project is MIT licensed, and the page has no cookies and no analytics. The tester runs in your browser, so your test text never leaves the page."
+        }
+      }
+    ]
   }
   </script>
   <script>
@@ -130,6 +189,35 @@
       <p class="status" id="status" role="status" aria-live="polite"></p>
       <div id="recipe-list" class="recipe-list">
         <noscript><p class="notice">The recipes need JavaScript here. Read them as plain text in <a href="https://github.com/asimcreative/regex-cookbook/blob/main/RECIPES.md">RECIPES.md</a>.</p></noscript>
+      </div>
+    </section>
+    <section class="wrap about" aria-labelledby="about-title">
+      <div class="about-intro">
+        <h2 id="about-title">About the Regex Cookbook</h2>
+        <p>Regex Cookbook is a free, open-source collection of 84 tested regular expressions for JavaScript and PHP developers, with a live regex tester in the page. It covers validation, Pakistani CNIC, mobile, IBAN and NTN numbers, dates, slugs, passwords, safe HTML tasks and log parsing. It is built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>, and every recipe is also in <a href="https://github.com/asimcreative/regex-cookbook/blob/main/RECIPES.md">plain Markdown</a>.</p>
+      </div>
+      <h2 class="faq-title">Frequently asked questions</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>Is there one perfect email regex?</h3>
+          <p>No. The email recipe here accepts the addresses real users type and rejects common typos. Confirm ownership by sending an email; in PHP or Laravel you can also use <code>filter_var</code> or the <code>email</code> rule.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I use these patterns in Laravel validation?</h3>
+          <p>Yes. Copy the PHP pattern into a <code>regex:</code> rule, for example <code>'cnic' =&gt; ['required', 'regex:/^\d{5}-\d{7}-\d$/D']</code>. Use the array form when the pattern contains a <code>|</code>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Will the CNIC or IBAN regex tell me the number is real?</h3>
+          <p>No, only that it is well formed. IBANs also have a mod-97 check digit, and CNICs can only be verified with NADRA.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Are the recipes tested in both JavaScript and PHP?</h3>
+          <p>Yes. Every recipe carries strings it must match and strings it must reject. The test suite runs them with JavaScript's RegExp and, when PHP is installed, through <code>preg_match</code>, <code>preg_match_all</code> and <code>preg_replace</code>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is it free, and is my test text private?</h3>
+          <p>Yes. The project is MIT licensed, and the page has no cookies and no analytics. The tester runs in your browser, so your test text never leaves the page.</p>
+        </div>
       </div>
     </section>
   </main>
