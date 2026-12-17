@@ -1,14 +1,12 @@
-# Regex Cookbook
+# Regex Cookbook: tested regular expressions for JavaScript and PHP, with a live regex tester
 
-A regex cookbook of 84 tested regular expressions for JavaScript and PHP, with a live regex tester in the page. Copy-ready patterns for email and URL validation, Pakistani CNIC, mobile, landline, IBAN and NTN numbers, dates and times, slugs, passwords, safe HTML tasks, and parsing nginx, Laravel, PHP and SSH logs.
+Regex Cookbook is a free, open-source collection of 84 tested regular expressions for JavaScript and PHP developers, with a live regex tester in the page. Copy-ready patterns for email and URL validation, Pakistani CNIC, mobile, landline, IBAN and NTN numbers, dates and times, slugs, passwords, safe HTML tasks, and parsing nginx, Laravel, PHP and SSH logs. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-[![CI](https://github.com/asimcreative/regex-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/regex-cookbook/actions/workflows/ci.yml)
-[![Live demo](https://img.shields.io/badge/demo-live-b69cff)](https://asimcreative.github.io/regex-cookbook/)
-[![Recipes](https://img.shields.io/badge/recipes-84-13111c)](RECIPES.md)
-[![Tested in](https://img.shields.io/badge/tested%20in-JavaScript%20%2B%20PHP-777bb4)](#how-the-recipes-are-tested)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+**Live demo: https://asimcreative.github.io/regex-cookbook/** · Run it locally: `git clone https://github.com/asimcreative/regex-cookbook.git && cd regex-cookbook && npm start`
 
-**Live demo: https://asimcreative.github.io/regex-cookbook/**
+[![CI](https://github.com/asimcreative/regex-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/regex-cookbook/actions/workflows/ci.yml) [![Live demo](https://img.shields.io/badge/demo-live-b69cff)](https://asimcreative.github.io/regex-cookbook/) [![Recipes](https://img.shields.io/badge/recipes-84-13111c)](RECIPES.md) [![Tested in](https://img.shields.io/badge/tested%20in-JavaScript%20%2B%20PHP-777bb4)](#how-the-recipes-are-tested) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+![Regex Cookbook recipe cards with JavaScript and PHP patterns, match and reject examples and category filters](docs/screenshot.png)
 
 Prefer plain text? Every pattern, its PHP version and its test cases are in [RECIPES.md](RECIPES.md).
 
@@ -79,21 +77,30 @@ js/tester-worker.js     runs the tester off the main thread
 scripts/verify-php.php  runs the cases with preg_*
 scripts/                local server and Markdown builder
 tests/                  node:test suites
+docs/screenshot.png     preview image for the README and social cards
 ```
 
 ## FAQ
 
-**Is there one perfect email regex?**
+### Is there one perfect email regex?
+
 No. The recipe here accepts the addresses real users type and rejects common typos. Confirm ownership with an email, and in PHP or Laravel you can use `filter_var` or the `email` rule instead.
 
-**Can I use these in Laravel validation?**
+### Can I use these patterns in Laravel validation?
+
 Yes. Copy the PHP pattern into a `regex:` rule, for example `'cnic' => ['required', 'regex:/^\d{5}-\d{7}-\d$/D']`. Use the array form when the pattern contains a `|`.
 
-**Why do some patterns use lookbehind?**
+### Why do some patterns use lookbehind?
+
 Lookbehind (`(?<=...)`, `(?<!...)`) is supported in all current browsers, Node.js and PHP. Every lookbehind here is fixed length, so PCRE accepts it too.
 
-**Will the CNIC or IBAN regex tell me the number is real?**
+### Will the CNIC or IBAN regex tell me the number is real?
+
 No, only that it is well formed. IBANs also have a mod-97 check digit (see the recipe note), and CNICs can only be verified with NADRA.
+
+### Is it free, and is my test text private?
+
+Yes. The project is MIT licensed, the page has no cookies and no analytics, and the tester runs in your browser, so your test text never leaves the page.
 
 ## Contributing
 
