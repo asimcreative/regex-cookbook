@@ -2,11 +2,7 @@
 
 A regex cookbook of 84 tested regular expressions for JavaScript and PHP, with a live regex tester in the page. Copy-ready patterns for email and URL validation, Pakistani CNIC, mobile, landline, IBAN and NTN numbers, dates and times, slugs, passwords, safe HTML tasks, and parsing nginx, Laravel, PHP and SSH logs.
 
-[![CI](https://github.com/asimcreative/regex-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/regex-cookbook/actions/workflows/ci.yml)
-[![Live demo](https://img.shields.io/badge/demo-live-b69cff)](https://asimcreative.github.io/regex-cookbook/)
-[![Recipes](https://img.shields.io/badge/recipes-84-13111c)](RECIPES.md)
-[![Tested in](https://img.shields.io/badge/tested%20in-JavaScript%20%2B%20PHP-777bb4)](#how-the-recipes-are-tested)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![CI](https://github.com/asimcreative/regex-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/regex-cookbook/actions/workflows/ci.yml) [![Live demo](https://img.shields.io/badge/demo-live-b69cff)](https://asimcreative.github.io/regex-cookbook/) [![Recipes](https://img.shields.io/badge/recipes-84-13111c)](RECIPES.md) [![Tested in](https://img.shields.io/badge/tested%20in-JavaScript%20%2B%20PHP-777bb4)](#how-the-recipes-are-tested) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 **Live demo: https://asimcreative.github.io/regex-cookbook/**
 
@@ -83,17 +79,13 @@ tests/                  node:test suites
 
 ## FAQ
 
-**Is there one perfect email regex?**
-No. The recipe here accepts the addresses real users type and rejects common typos. Confirm ownership with an email, and in PHP or Laravel you can use `filter_var` or the `email` rule instead.
+**Is there one perfect email regex?** No. The recipe here accepts the addresses real users type and rejects common typos. Confirm ownership with an email, and in PHP or Laravel you can use `filter_var` or the `email` rule instead.
 
-**Can I use these in Laravel validation?**
-Yes. Copy the PHP pattern into a `regex:` rule, for example `'cnic' => ['required', 'regex:/^\d{5}-\d{7}-\d$/D']`. Use the array form when the pattern contains a `|`.
+**Can I use these in Laravel validation?** Yes. Copy the PHP pattern into a `regex:` rule, for example `'cnic' => ['required', 'regex:/^\d{5}-\d{7}-\d$/D']`. Use the array form when the pattern contains a `|`.
 
-**Why do some patterns use lookbehind?**
-Lookbehind (`(?<=...)`, `(?<!...)`) is supported in all current browsers, Node.js and PHP. Every lookbehind here is fixed length, so PCRE accepts it too.
+**Why do some patterns use lookbehind?** Lookbehind (`(?<=...)`, `(?<!...)`) is supported in all current browsers, Node.js and PHP. Every lookbehind here is fixed length, so PCRE accepts it too.
 
-**Will the CNIC or IBAN regex tell me the number is real?**
-No, only that it is well formed. IBANs also have a mod-97 check digit (see the recipe note), and CNICs can only be verified with NADRA.
+**Will the CNIC or IBAN regex tell me the number is real?** No, only that it is well formed. IBANs also have a mod-97 check digit (see the recipe note), and CNICs can only be verified with NADRA.
 
 ## Contributing
 
