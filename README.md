@@ -2,6 +2,7 @@
 
 A regex cookbook of 84 tested regular expressions for JavaScript and PHP, with a live regex tester in the page. Copy-ready patterns for email and URL validation, Pakistani CNIC, mobile, landline, IBAN and NTN numbers, dates and times, slugs, passwords, safe HTML tasks, and parsing nginx, Laravel, PHP and SSH logs.
 
+[![CI](https://github.com/asimcreative/regex-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/regex-cookbook/actions/workflows/ci.yml)
 [![Live demo](https://img.shields.io/badge/demo-live-b69cff)](https://asimcreative.github.io/regex-cookbook/)
 [![Recipes](https://img.shields.io/badge/recipes-84-13111c)](RECIPES.md)
 [![Tested in](https://img.shields.io/badge/tested%20in-JavaScript%20%2B%20PHP-777bb4)](#how-the-recipes-are-tested)
