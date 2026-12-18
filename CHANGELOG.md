@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## Unreleased
+
+### Fixed
+
+- Live tester, "test each line" mode: with the `y` (sticky) flag every other line was reported as failing, because the position of the previous line's match carried over to the next line. Each line is now tested from its start.
+
 ## 1.0.1 - 2026-12-16
 
 ### Fixed
