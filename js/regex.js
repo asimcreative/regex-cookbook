@@ -184,6 +184,26 @@ export function findMatches(pattern, flags, text, limit = 1000) {
   return out;
 }
 
+/**
+ * Test each line of `text` on its own, for the live tester's "test" mode.
+ * lastIndex is reset for every line: with the y (sticky) flag it would
+ * otherwise carry over from the previous line's match.
+ */
+export function testLines(pattern, flags, text, maxLines = 500) {
+  const re = buildRegex(pattern, flags);
+  const lines = text.split(/\r?\n/).slice(0, maxLines);
+  let passed = 0;
+  const items = lines.map((line) => {
+    re.lastIndex = 0;
+    const m = re.exec(line);
+    const ok = m !== null;
+    if (ok) passed++;
+    const html = ok ? markMatches(line, [{ index: m.index, text: m[0] }]) : escapeHtml(line);
+    return { ok, html: html || '<span class="muted">(empty line)</span>' };
+  });
+  return { passed, total: lines.length, items };
+}
+
 // Escape text and wrap the given matches in <mark>.
 export function markMatches(text, matches) {
   let html = '';

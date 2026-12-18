@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   escapeDelimiter, usesDollarAnchor, jsLiteral, toPhpPattern, buildRegex, findMatches, markMatches,
   escapeHtml, jsSnippet, phpSnippet, phpString, recipeKind, filterRecipes, extractAll, replaceAll, checkRecipe,
+  testLines,
 } from '../js/regex.js';
 
 test('escapeDelimiter escapes bare slashes only', () => {
@@ -107,4 +108,13 @@ test('filterRecipes searches title, summary, tags and category', () => {
   assert.deepEqual(filterRecipes(list, '', 'validation').map((r) => r.id), ['email']);
   assert.equal(filterRecipes(list, '').length, 2);
   assert.equal(filterRecipes(list, 'email nadra').length, 0);
+});
+
+test('testLines checks every line on its own, even with the sticky flag', () => {
+  const r = testLines('a', 'y', 'abc\nabc\nabc\nxyz');
+  assert.deepEqual(r.items.map((i) => i.ok), [true, true, true, false]);
+  assert.equal(r.passed, 3);
+  assert.equal(r.total, 4);
+  assert.equal(testLines('\\d+', '', '12\nab', 1).total, 1, 'stops at maxLines');
+  assert.equal(testLines('x', '', 'a<b').items[0].html, 'a&lt;b');
 });
