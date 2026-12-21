@@ -1074,18 +1074,19 @@ Collect the href of every anchor in a template or email body, quoted with " or '
 
 | | |
 | --- | --- |
-| JavaScript | `/<a\s[^>]*?href\s*=\s*(["'])(.*?)\1/gi` |
-| PHP | `/<a\s[^>]*?href\s*=\s*(["'])(.*?)\1/i` |
+| JavaScript | `/<a\s[^>]*?(?<![\w-])href\s*=\s*(["'])(.*?)\1/gi` |
+| PHP | `/<a\s[^>]*?(?<![\w-])href\s*=\s*(["'])(.*?)\1/i` |
 | Matches | `<a href="x">` `<A class="btn" HREF='/y'>` |
-| Rejects | `<link href="style.css">` `<abbr title="x">` |
+| Rejects | `<link href="style.css">` `<abbr title="x">` `<a data-href="/preview">` |
 | Finds | `<a href="/about">About</a> <a class="x" href='https://example.com'>Site</a>` → `["/about","https://example.com"]` |
+| Finds | `<a data-href="/preview" href="/real">Real</a>` → `["/real"]` |
 
 ```js
-const found = [...input.matchAll(/<a\s[^>]*?href\s*=\s*(["'])(.*?)\1/gi)].map((m) => m[2]);
+const found = [...input.matchAll(/<a\s[^>]*?(?<![\w-])href\s*=\s*(["'])(.*?)\1/gi)].map((m) => m[2]);
 ```
 
 ```php
-preg_match_all('/<a\s[^>]*?href\s*=\s*(["\'])(.*?)\1/i', $input, $m);
+preg_match_all('/<a\s[^>]*?(?<![\w-])href\s*=\s*(["\'])(.*?)\1/i', $input, $m);
 $found = $m[2];
 ```
 
@@ -1231,22 +1232,27 @@ Get the host from an absolute URL, skipping user:password@ and the port.
 
 | | |
 | --- | --- |
-| JavaScript | `/^https?:\/\/(?:[^@\/]*@)?([^:\/?#]+)/i` |
-| PHP | `/^https?:\/\/(?:[^@\/]*@)?([^:\/?#]+)/i` |
+| JavaScript | `/^https?:\/\/(?:[^\/?#\\\s]*@)?(\[[0-9A-Fa-f:.]+\]\|[^:\/?#\\\s]+)/i` |
+| PHP | `/^https?:\/\/(?:[^\/?#\\\s]*@)?(\[[0-9A-Fa-f:.]+\]\|[^:\/?#\\\s]+)/i` |
 | Matches | `https://example.com` `http://user:pw@example.com:8080/x` |
 | Rejects | `example.com/path` `mailto:a@example.com` |
 | Finds | `https://user:pw@sub.example.com:8080/path?q=1` → `["sub.example.com"]` |
+| Finds | `https://example.com?email=ali@example.org` → `["example.com"]` |
+| Finds | `https://example.com#@example.org` → `["example.com"]` |
+| Finds | `https://example.com\@example.org/` → `["example.com"]` |
+| Finds | `http://[2001:db8::1]:8080/` → `["[2001:db8::1]"]` |
 
 ```js
-const found = [...input.matchAll(/^https?:\/\/(?:[^@\/]*@)?([^:\/?#]+)/ig)].map((m) => m[1]);
+const found = [...input.matchAll(/^https?:\/\/(?:[^\/?#\\\s]*@)?(\[[0-9A-Fa-f:.]+\]|[^:\/?#\\\s]+)/ig)].map((m) => m[1]);
 ```
 
 ```php
-preg_match_all('/^https?:\/\/(?:[^@\/]*@)?([^:\/?#]+)/i', $input, $m);
+preg_match_all('/^https?:\/\/(?:[^\/?#\\\\\s]*@)?(\[[0-9A-Fa-f:.]+\]|[^:\/?#\\\\\s]+)/i', $input, $m);
 $found = $m[1];
 ```
 
 - In code prefer `new URL(url).hostname` or `parse_url($url, PHP_URL_HOST)`. The regex helps in log processing and SQL.
+- A backslash ends the host, because browsers read `\` as `/`. An IPv6 host keeps its square brackets, as in `new URL(url).hostname`.
 
 ### Value of one query parameter
 

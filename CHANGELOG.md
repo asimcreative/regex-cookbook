@@ -7,6 +7,8 @@ All notable changes to this project are documented here.
 ### Fixed
 
 - Live tester, "test each line" mode: with the `y` (sticky) flag every other line was reported as failing, because the position of the previous line's match carried over to the next line. Each line is now tested from its start.
+- "Host name from a URL" returned the wrong host when an `@` came after the host: `https://example.com?email=ali@example.org` and `https://example.com\@example.org/` gave `example.org`. It now returns `example.com`. IPv6 hosts such as `[2001:db8::1]` are returned whole, and a space ends the host.
+- "Link targets from <a href>" returned the value of a `data-href` attribute when it stood before the real `href`.
 
 ## 1.0.1 - 2026-12-16
 
