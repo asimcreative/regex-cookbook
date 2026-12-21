@@ -1617,18 +1617,19 @@ Parse `.env` lines into key and value, allowing an `export` prefix and skipping 
 
 | | |
 | --- | --- |
-| JavaScript | `/^\s*(?:export\s+)?(?<key>[A-Za-z_][A-Za-z0-9_]*)\s*=\s*(?<value>.*)$/m` |
-| PHP | `/^\s*(?:export\s+)?(?<key>[A-Za-z_][A-Za-z0-9_]*)\s*=\s*(?<value>.*)$/m` |
+| JavaScript | `/^[ \t]*(?:export[ \t]+)?(?<key>[A-Za-z_][A-Za-z0-9_]*)[ \t]*=[ \t]*(?<value>.*)$/m` |
+| PHP | `/^[ \t]*(?:export[ \t]+)?(?<key>[A-Za-z_][A-Za-z0-9_]*)[ \t]*=[ \t]*(?<value>.*)$/m` |
 | Matches | `APP_NAME=Laravel` `export DB_HOST=127.0.0.1` `MAIL_FROM_NAME="${APP_NAME}"` `EMPTY=` |
 | Rejects | `# comment` `1KEY=x` `KEY` `KEY NAME=x` |
 | Finds | `APP_ENV=production\n# APP_DEBUG is false in prod\nAPP_DEBUG=false` → `["APP_ENV","APP_DEBUG"]` |
+| Finds | `DB_PASSWORD=\nDB_HOST=127.0.0.1` → `["DB_PASSWORD","DB_HOST"]` |
 
 ```js
-const found = [...input.matchAll(/^\s*(?:export\s+)?(?<key>[A-Za-z_][A-Za-z0-9_]*)\s*=\s*(?<value>.*)$/mg)].map((m) => m.groups.key);
+const found = [...input.matchAll(/^[ \t]*(?:export[ \t]+)?(?<key>[A-Za-z_][A-Za-z0-9_]*)[ \t]*=[ \t]*(?<value>.*)$/mg)].map((m) => m.groups.key);
 ```
 
 ```php
-preg_match_all('/^\s*(?:export\s+)?(?<key>[A-Za-z_][A-Za-z0-9_]*)\s*=\s*(?<value>.*)$/m', $input, $m);
+preg_match_all('/^[ \t]*(?:export[ \t]+)?(?<key>[A-Za-z_][A-Za-z0-9_]*)[ \t]*=[ \t]*(?<value>.*)$/m', $input, $m);
 $found = $m['key'];
 ```
 
@@ -1684,18 +1685,19 @@ ATX headings (# to ######) with the level in group 1 and the text in group 2, e.
 
 | | |
 | --- | --- |
-| JavaScript | `/^(#{1,6})\s+(.+?)\s*#*$/m` |
-| PHP | `/^(#{1,6})\s+(.+?)\s*#*$/m` |
+| JavaScript | `/^(#{1,6})[ \t]+(.+?)(?:[ \t]+#+)?[ \t\r]*$/m` |
+| PHP | `/^(#{1,6})[ \t]+(.+?)(?:[ \t]+#+)?[ \t\r]*$/m` |
 | Matches | `# Title` `### Install ###` |
 | Rejects | `####### seven` `#hashtag` `text` |
 | Finds | `# Title\n## Install ##\nText\n###No space` → `["Title","Install"]` |
+| Finds | `# Learn C#\n##\nText after an empty heading` → `["Learn C#"]` |
 
 ```js
-const found = [...input.matchAll(/^(#{1,6})\s+(.+?)\s*#*$/mg)].map((m) => m[2]);
+const found = [...input.matchAll(/^(#{1,6})[ \t]+(.+?)(?:[ \t]+#+)?[ \t\r]*$/mg)].map((m) => m[2]);
 ```
 
 ```php
-preg_match_all('/^(#{1,6})\s+(.+?)\s*#*$/m', $input, $m);
+preg_match_all('/^(#{1,6})[ \t]+(.+?)(?:[ \t]+#+)?[ \t\r]*$/m', $input, $m);
 $found = $m[2];
 ```
 
@@ -1728,18 +1730,19 @@ Find TODO, FIXME and HACK notes in //, #, /* and <!-- comments and return the no
 
 | | |
 | --- | --- |
-| JavaScript | `/(?:\/\/\|#\|\/\*\|<!--)\s*(?:TODO\|FIXME\|HACK)\b:?\s*(.*)/` |
-| PHP | `/(?:\/\/\|#\|\/\*\|<!--)\s*(?:TODO\|FIXME\|HACK)\b:?\s*(.*)/` |
+| JavaScript | `/(?:\/\/\|#\|\/\*\|<!--)\s*(?:TODO\|FIXME\|HACK)\b:?[ \t]*(.*)/` |
+| PHP | `/(?:\/\/\|#\|\/\*\|<!--)\s*(?:TODO\|FIXME\|HACK)\b:?[ \t]*(.*)/` |
 | Matches | `// TODO: add tests` `<!-- FIXME broken link -->` |
 | Rejects | `todo list` `// remember to do it` |
 | Finds | `// TODO: add tests\n$x = 1; # FIXME handle null` → `["add tests","handle null"]` |
+| Finds | `// TODO\nreturn null;` → `[""]` |
 
 ```js
-const found = [...input.matchAll(/(?:\/\/|#|\/\*|<!--)\s*(?:TODO|FIXME|HACK)\b:?\s*(.*)/g)].map((m) => m[1]);
+const found = [...input.matchAll(/(?:\/\/|#|\/\*|<!--)\s*(?:TODO|FIXME|HACK)\b:?[ \t]*(.*)/g)].map((m) => m[1]);
 ```
 
 ```php
-preg_match_all('/(?:\/\/|#|\/\*|<!--)\s*(?:TODO|FIXME|HACK)\b:?\s*(.*)/', $input, $m);
+preg_match_all('/(?:\/\/|#|\/\*|<!--)\s*(?:TODO|FIXME|HACK)\b:?[ \t]*(.*)/', $input, $m);
 $found = $m[1];
 ```
 
