@@ -53,7 +53,7 @@ Requires Node.js 22 or newer. PHP 8.1+ is optional (the PHP checks are skipped w
 ```bash
 git clone https://github.com/asimcreative/regex-cookbook.git
 cd regex-cookbook
-npm start          # http://localhost:8080
+npm start          # http://127.0.0.1:8080 (HOST=0.0.0.0 opens it to your network)
 npm test
 ```
 
@@ -61,7 +61,7 @@ Open the page through `npm start` (or `php -S localhost:8080`), not as a `file:/
 
 | Command | What it does |
 | --- | --- |
-| `npm start` | Serve the site with a tiny zero-dependency Node server (`PORT` changes the port) |
+| `npm start` | Serve the site with a tiny zero-dependency Node server (`PORT` changes the port; it listens on `127.0.0.1` only, `HOST=0.0.0.0` opens it to your network) |
 | `npm test` | Run every recipe in JavaScript and PHP, plus helper, Markdown and page tests |
 | `npm run build` | Rebuild `RECIPES.md` from `js/recipes.js` |
 
