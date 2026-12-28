@@ -46,6 +46,9 @@ test('findMatches returns positions and groups, and survives empty matches', () 
   assert.deepEqual(found.map((m) => [m.index, m.text, m.groups[0], m.named.letter]), [[0, '1a', '1', 'a'], [3, '2b', '2', 'b']]);
   assert.equal(findMatches('x*', '', 'abc').length, 4);
   assert.equal(findMatches('', 'u', '\u{1F600}a').length, 3);
+  // Without the u flag the pattern sees two code units, like String.prototype.matchAll.
+  assert.equal(findMatches('', '', '\u{1F600}a').length, 4);
+  assert.equal(findMatches('', '', '\u{1F600}a').length, [...'\u{1F600}a'.matchAll(/(?:)/g)].length);
   assert.equal(findMatches('a', '', 'aaaa', 2).length, 2);
 });
 

@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+### Fixed
+
+- The live tester skipped the position between the two halves of an emoji (or any character outside the BMP) after an empty match, even without the `u` flag, so it listed one match fewer than `matchAll` does for patterns such as `x*`. Only patterns with `u` or `v` step over the whole character now.
+
 ### Security
 
 - `npm start` listened on all network interfaces and served every file in the folder, so anyone on the same network could read the repository, `.git` included. It now listens on `127.0.0.1` (`HOST=0.0.0.0` opts in to network access) and never serves paths with a dot segment. New tests cover both.

@@ -175,10 +175,12 @@ export function phpSnippet(recipe) {
 export function findMatches(pattern, flags, text, limit = 1000) {
   const re = buildRegex(pattern, flags, { global: true });
   const out = [];
+  const unicode = re.unicode || re.unicodeSets;
   let m;
   while ((m = re.exec(text)) !== null && out.length < limit) {
     out.push({ index: m.index, text: m[0], groups: m.slice(1), named: m.groups ? { ...m.groups } : null });
-    if (m[0] === '') re.lastIndex += text.codePointAt(re.lastIndex) > 0xffff ? 2 : 1;
+    // Like String.prototype.matchAll: only a unicode-mode pattern steps over a whole surrogate pair.
+    if (m[0] === '') re.lastIndex += unicode && text.codePointAt(re.lastIndex) > 0xffff ? 2 : 1;
     if (re.lastIndex > text.length) break;
   }
   return out;
